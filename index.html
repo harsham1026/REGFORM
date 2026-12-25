@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Application &amp; Registration Form</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <div class="card form-card fade-in-target">
+      <header class="card-header">
+        <div class="badge">Academic Admissions 2026</div>
+        <h1>Online Application &amp; Registration Form</h1>
+        <p class="subtitle">Please complete all required fields (<span class="req">*</span>) accurately to submit your registration.</p>
+      </header>
+
+      <form id="registrationForm" action="submit.php" method="POST" novalidate>
+        <!-- Section 1: Personal Details -->
+        <section class="form-section">
+          <h2 class="section-title">
+            <span class="section-num">1</span>
+            Personal Details
+          </h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="full_name">Full Name <span class="req">*</span></label>
+              <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                placeholder="e.g., Aarav Sharma"
+                autocomplete="name"
+                required
+              />
+              <span class="error-message" id="error_full_name"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="e.g., aarav.sharma@example.com"
+                autocomplete="email"
+                required
+              />
+              <span class="error-message" id="error_email"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number (10 digits) <span class="req">*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="e.g., 9876543210"
+                maxlength="14"
+                autocomplete="tel"
+                required
+              />
+              <span class="error-message" id="error_phone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="dob">Date of Birth <span class="req">*</span></label>
+              <input
+                type="date"
+                id="dob"
+                name="dob"
+                required
+              />
+              <span class="error-message" id="error_dob"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="group-label">Gender <span class="req">*</span></label>
+              <div class="radio-group" id="gender_group">
+                <label class="choice-pill">
+                  <input type="radio" name="gender" value="Male" />
+                  <span>Male</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="gender" value="Female" />
+                  <span>Female</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="gender" value="Non-binary" />
+                  <span>Non-binary</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="radio" name="gender" value="Prefer not to say" />
+                  <span>Prefer not to say</span>
+                </label>
+              </div>
+              <span class="error-message" id="error_gender"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Academic / Course Details -->
+        <section class="form-section">
+          <h2 class="section-title">
+            <span class="section-num">2</span>
+            Academic &amp; Course Details
+          </h2>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="student_id">Student / Applicant ID <span class="optional">(Optional)</span></label>
+              <input
+                type="text"
+                id="student_id"
+                name="student_id"
+                placeholder="e.g., STU-2026-041"
+              />
+              <span class="error-message" id="error_student_id"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="course">Course / Program Selection <span class="req">*</span></label>
+              <select id="course" name="course" required>
+                <option value="">-- Select a Program --</option>
+                <option value="B.Sc. Computer Science">B.Sc. Computer Science</option>
+                <option value="B.Tech Information Technology">B.Tech Information Technology</option>
+                <option value="BCA (Bachelor of Computer Applications)">BCA (Bachelor of Computer Applications)</option>
+                <option value="MCA (Master of Computer Applications)">MCA (Master of Computer Applications)</option>
+                <option value="Data Science &amp; AI">Data Science &amp; AI</option>
+                <option value="Full-Stack Web Development">Full-Stack Web Development</option>
+              </select>
+              <span class="error-message" id="error_course"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="batch">Preferred Batch / Schedule <span class="req">*</span></label>
+              <select id="batch" name="batch" required>
+                <option value="">-- Select Preferred Schedule --</option>
+                <option value="Morning Batch (08:00 AM - 12:00 PM)">Morning Batch (08:00 AM - 12:00 PM)</option>
+                <option value="Afternoon Batch (01:00 PM - 05:00 PM)">Afternoon Batch (01:00 PM - 05:00 PM)</option>
+                <option value="Evening Batch (06:00 PM - 09:00 PM)">Evening Batch (06:00 PM - 09:00 PM)</option>
+                <option value="Weekend Intensive (Sat &amp; Sun)">Weekend Intensive (Sat &amp; Sun)</option>
+              </select>
+              <span class="error-message" id="error_batch"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="group-label">Skills &amp; Interests <span class="req">*</span> <span class="hint">(Select at least one)</span></label>
+              <div class="checkbox-grid" id="skills_group">
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="Web Development" />
+                  <span>Web Development</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="Python &amp; Data Science" />
+                  <span>Python &amp; Data Science</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="UI/UX Design" />
+                  <span>UI/UX Design</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="Cloud Computing" />
+                  <span>Cloud Computing</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="Mobile App Dev" />
+                  <span>Mobile App Dev</span>
+                </label>
+                <label class="choice-pill">
+                  <input type="checkbox" name="skills[]" value="Cybersecurity" />
+                  <span>Cybersecurity</span>
+                </label>
+              </div>
+              <span class="error-message" id="error_skills"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Address & Bio -->
+        <section class="form-section">
+          <h2 class="section-title">
+            <span class="section-num">3</span>
+            Address &amp; Statement of Purpose
+          </h2>
+
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="address">Full Address <span class="req">*</span></label>
+              <textarea
+                id="address"
+                name="address"
+                rows="3"
+                placeholder="Street address, Apartment/Suite, City, State, PIN/ZIP Code"
+                required
+              ></textarea>
+              <span class="error-message" id="error_address"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <div class="label-row">
+                <label for="bio">Short Bio / Statement of Purpose <span class="req">*</span></label>
+                <span class="char-counter" id="bioCounter">0 / 500 characters</span>
+              </div>
+              <textarea
+                id="bio"
+                name="bio"
+                rows="4"
+                maxlength="500"
+                placeholder="Tell us briefly about your academic background, goals, and why you are applying..."
+                required
+              ></textarea>
+              <span class="error-message" id="error_bio"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Agreement & Submit -->
+        <section class="form-section agreement-section">
+          <div class="form-group full-width">
+            <label class="terms-label" for="terms">
+              <input type="checkbox" id="terms" name="terms" value="Agreed" required />
+              <span>
+                I confirm that the information provided above is accurate and I agree to the
+                <strong>Terms &amp; Conditions</strong> and academic registration policies. <span class="req">*</span>
+              </span>
+            </label>
+            <span class="error-message" id="error_terms"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="btn btn-secondary" id="resetBtn">Reset Form</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <span class="btn-text">Submit Application</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </section>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
